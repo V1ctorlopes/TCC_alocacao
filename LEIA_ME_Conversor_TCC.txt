@@ -1,0 +1,52 @@
+CONVERSOR DE RESULTADOS DO IDP-Z3 PARA PLANILHA EXCEL
+====================================================
+
+Este pacote usa exclusivamente os IDs existentes nos arquivos:
+- TCCRestricoesZ3.idp  (structure S: VTotal: Pessoa, Trabalho, apresenta,
+                        orienta, avaliadorHabilitado e horarioDisponivel)
+- Texto colado.txt    (saida do InterpretadorZ3.py: avalia, salaDoTrabalho,
+                        horarioDoTrabalho)
+
+COMO EXECUTAR NO WINDOWS / VS CODE
+----------------------------------
+1. Extraia todos os arquivos do ZIP para uma unica pasta.
+2. Abra essa pasta no VS Code ou entre nela pelo terminal.
+3. Com o (.venv) ativado, instale (se necessario):
+      python -m pip install openpyxl
+4. Execute:
+      python converter_resultado_TCC.py
+5. A planilha sera gravada na mesma pasta:
+      Alocacao_TCCRestricoesZ3_IDs.xlsx
+
+PLANILHA
+--------
+Uma linha por trabalho: Trabalho, Aluno/Apresentador, Orientador 1,
+Orientador 2, Avaliador 1, Avaliador 2, Sala, Horario, Dia.
+O Dia e identificado a partir de horarioDisponivel (Hxxx -> Dxx).
+As celulas de orientador ficam vazias quando nao ha relacao orienta.
+
+COMO UTILIZAR OUTRO RESULTADO
+----------------------------
+Substitua o conteudo de "Texto colado.txt" por uma nova saida do
+mesmo TCCRestricoesZ3.idp e execute novamente o conversor.
+
+Se utilizar outro arquivo .idp, altere tambem a entrada --idp:
+      python converter_resultado_TCC.py --idp "outro.idp" --resultado "resultado.txt"
+
+O conversor valida a correspondencia entre conjuntos de trabalhos,
+avaliadores, pessoas, salas, horarios e dias. Se os arquivos forem
+incompativeis, ele apresenta um erro em vez de gerar associacoes erradas.
+
+Para obter um TXT novo a partir do interpretador, uma alternativa e:
+      python InterpretadorZ3.py > "Texto colado.txt"
+
+DADOS DA EXECUCAO ANEXADA
+-------------------------
+Trabalhos: 195
+Pessoas: 299
+Avaliadores habilitados: 110
+Relacoes avalia: 390
+Trabalhos sem orientador: 11
+Salas: 8
+Horarios: 25
+Dias: 3
